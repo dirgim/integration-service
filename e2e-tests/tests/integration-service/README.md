@@ -63,8 +63,8 @@ Checkpoints:
 - Asserting the signing of BuildPipelineRun.
 - Validating the successful creation of a Snapshot, and removal of finalizer from BuildPipelineRun.
 - Verifying that all Integration PipelineRuns finished successfully.
-- Verifying that the Integration PipelineRun of a component Snapshot has no `service-account-fallback` annotation.
-- Verifying that the Integration PipelineRun of a component Snapshot whose component has no ImageRepository runs as `konflux-integration-runner` with the `service-account-fallback` annotation set to `no-push-secret`.
+- Verifying that the Integration PipelineRun of a scenario that sets the `component-service-account` annotation to `true` runs as `its-pipeline-<component>` without the `service-account-fallback` annotation.
+- Verifying that the Integration PipelineRun of such a scenario for a component Snapshot whose component has no ImageRepository runs as `konflux-integration-runner` with the `service-account-fallback` annotation set to `no-push-secret`.
 - Checking that the status of integration tests was reported to the Snapshot.
 - Checking that a snapshot gets successfully marked as 'passed' or 'failed' after all Integration PipelineRuns finished.
 - Handling of Skipped Integration Tests.
